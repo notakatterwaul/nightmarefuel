@@ -13,7 +13,33 @@ public class ProjectManagementProject {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        System.out.println("hello");
+        //put scanner/file here
+        
+        boolean done = false;
+        while(!done){
+            String uInput = inputPane("Hello User!\nWould you like to read study notes, or take a practice quiz?\nInput the number of what you want to do.\n1. Read Study Notes\n2. Take Practice Quiz\n3. Quit");
+            if(uInput.equalsIgnoreCase("3")){
+                done = true;
+            }
+            else if(uInput.equalsIgnoreCase("1")){
+                //put code here please thanks
+            }
+            else if(uInput.equalsIgnoreCase("2")){
+                //put code here please thanks
+            }
+            else{
+                messagePane("That's not a valid option!");
+            }
+        }
+    }
+    
+    public static void messagePane(String message){
+        JOptionPane.showMessageDialog(null, message);
+    }
+    
+    public static String inputPane(String message){
+        String input = JOptionPane.showInputDialog(message);
+        return input;
     }
     
 }
