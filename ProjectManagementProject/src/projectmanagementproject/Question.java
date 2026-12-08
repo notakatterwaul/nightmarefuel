@@ -75,18 +75,9 @@ public class Question {
     }
     public boolean equals(Question other){
         boolean equal = false;
-        if(title.equals(other.getTitle())){
-            if(answer1.equals(other.getAns1())){
-                if(answer2.equals(other.getAns2())){
-                    if(answer3.equals(other.getAns3())){
-                        if(answer4.equals(other.getAns4())){
-                            if(correctAnswer == other.getCorrectAns()){
-                                equal = true;
-                            }
-                        }
-                    }
-                }
-            }
+        if(title.equals(other.getTitle()) && answer1.equals(other.getAns1()) && answer2.equals(other.getAns2())
+        && answer3.equals(other.getAns3()) && answer4.equals(other.getAns4()) && correctAnswer == other.getCorrectAns()){
+            equal = true;
         }
         return equal;
     }

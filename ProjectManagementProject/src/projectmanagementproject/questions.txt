@@ -1,0 +1,61 @@
+10
+What is the best way to work on a project, especially with a team?
+1. Brute force
+2. Thorougly plan steps
+3. Ask somebody else
+4. Don't
+2
+What is a system defined as (in ICS4U)?
+1. A combination of software that solves a problem
+2. A multi-mass physics problem
+3. The government of a country
+4. A computer device
+1
+What is the software development life cycle compared to?
+1. A pool table
+2. A waterfall
+3. A refrigerator
+4. Prison
+2
+Which of the following is not a phase in the waterfall model?
+1. Design
+2. Maintenance
+3. Problem statement
+4. Release
+4
+In which phase of the waterfall model would it be easiest and cheapest to fix errors?
+1. Maintenance
+2. Integration
+3. Analysis
+4. Implementation
+3
+Which of the following is not a tool for project management?
+1. Hiring a developer
+2. UML
+3. Gantt chart
+4. Communication
+1
+Which of the following does a gantt chart not help with when managing a project?
+1. Visualization of problems
+2. Progress tracking
+3. Task scheduling
+4. Error checking
+4
+Which of the following should not be considered when measuring success of a project?
+1. Is it easy to maintain and administer?
+2. Is it being purchased?
+3. Was it on time and ready?
+4. Was the client happy?
+2
+Who is not involved in a system?
+1. Developers
+2. Testers
+3. Bigfoot
+4. Clients
+3
+When was the waterfall model developed?
+1. 1967
+2. 1970
+3. 2001
+4. 1983
+2
