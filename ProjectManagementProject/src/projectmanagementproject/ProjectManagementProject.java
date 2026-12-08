@@ -41,7 +41,44 @@ public class ProjectManagementProject {
             }
             //code for study notes
             else if(uInput.equalsIgnoreCase("1")){
-                //put code here please thanks
+                boolean subMenuDone = false;
+                while(!subMenuDone){
+                    uInput = inputPane("hoose notes");
+                    if(uInput.equals("1")){
+                        messagePane("Note: Systems");
+                    }
+                    else if(uInput.equals("2")){
+                        messagePane("Note: Measuring Success");
+                    }
+                    else if(uInput.equals("3")){
+                        messagePane("Note: The Software Development Process");
+                        messagePane("Creating high-quality software involves organization, planning, and utilizing various graphical conventions"
+                                + "\nIn layman's terms, making good software needs you to plan it out using diagrams."
+                                + "\nComputer scientists have made a view of the software development process known as the \"software development life cycle\" (SDLC)"
+                                + "\nOne method is known as the \"waterfall model\". See note 4 for more information.");
+                        messagePane("The reason why planning out the SDLC before release is because fixing mistakes found early in the SDLC"
+                                + "\nis much less expensive than fixing mistakes found later.");
+                        
+                        messagePane("Finally, just know that the cost to develop software is not spread equally across phases.");
+                    }
+                    else if(uInput.equals("4")){
+                        messagePane("Note: The Waterfall Model");
+                        messagePane("While unfortunately I cannot include a diagram of the Waterfall Model here, I will describe its phases.");
+                    }
+                    else if(uInput.equals("5")){
+                        messagePane("Note: Project Management Tools");
+                    }
+                    else if(uInput.equals("6")){
+                        messagePane("Note: Gantt Charts");
+                    }else if(uInput.equals("7")){
+                        messagePane("Note: UML");
+                    }
+                    else if(uInput.equals("8")){
+                        subMenuDone = true;
+                    }else{
+                        messagePane("That is not a valid option!");
+                    }
+                }
             }
             //code for practice test
             else if(uInput.equalsIgnoreCase("2")){
