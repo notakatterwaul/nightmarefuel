@@ -5,15 +5,19 @@
 package projectmanagementproject;
 import javax.swing.JOptionPane;
 import java.util.Scanner;
-import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.InputStream;
+import java.lang.Exception;
 public class ProjectManagementProject {
 
     /**
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        //put scanner/file here
+        //setting up input stream
+        InputStream file = ProjectManagementProject.class.getResourceAsStream("questions.txt");
+        
+        //using scanner to read from that input stream
+        Scanner s = new Scanner(file);
         
         boolean done = false;
         while(!done){
