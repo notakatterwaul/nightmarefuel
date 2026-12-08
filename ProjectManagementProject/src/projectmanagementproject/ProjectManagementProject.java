@@ -11,7 +11,7 @@ public class ProjectManagementProject {
     public static Question[] loadQuestions(){
         Question questions[] = new Question[0];
         try{
-            File f = new File("src/projectmanagementproject/questions.txt");
+            InputStream f = ProjectManagementProject.class.getResourceAsStream("src/projectmanagementproject/questions.txt");
             Scanner s = new Scanner(f);
             while(s.hasNextLine()){
                 int size = Integer.parseInt(s.nextLine());
@@ -26,17 +26,12 @@ public class ProjectManagementProject {
                     questions[i] = new Question(title, answer1, answer2, answer3, answer4, correctAnswer);
                 }
             }
-        }catch(FileNotFoundException e){
+        }catch(Exception e){
                 System.out.println("Error: " + e);
         }
         return questions;
     }
     public static void main(String[] args) {
-        //setting up input stream
-        InputStream file = ProjectManagementProject.class.getResourceAsStream("questions.txt");
-        
-        //using scanner to read from that input stream
-        Scanner s = new Scanner(file);
         
         boolean done = false;
         while(!done){
