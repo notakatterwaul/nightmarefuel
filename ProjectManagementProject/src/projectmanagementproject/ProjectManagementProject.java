@@ -1,17 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
+/*Justin Bogorad and Alex Van
+Dec 7, 2026
+ICS4U Project Management Study Program*/
 package projectmanagementproject;
 import javax.swing.JOptionPane;
 import java.util.Scanner;
 import java.io.InputStream;
 import java.lang.Exception;
 public class ProjectManagementProject {
-
-    /**
-     * @param args the command line arguments
-     */
+    
+    public static Question[] loadQuestions(){
+        Question questions[] = new Question[0];
+        try{
+            File f = new File("src/projectmanagementproject/questions.txt");
+            Scanner s = new Scanner(f);
+            while(s.hasNextLine()){
+                int size = Integer.parseInt(s.nextLine());
+                questions = new Question[size];
+                for (int i = 0; i < size; i++) {
+                    String title = s.nextLine();
+                    String answer1 = s.nextLine();
+                    String answer2 = s.nextLine();
+                    String answer3 = s.nextLine();
+                    String answer4 = s.nextLine();
+                    int correctAnswer = Integer.parseInt(s.nextLine());
+                    questions[i] = new Question(title, answer1, answer2, answer3, answer4, correctAnswer);
+                }
+            }
+        }catch(FileNotFoundException e){
+                System.out.println("Error: " + e);
+        }
+        return questions;
+    }
     public static void main(String[] args) {
         //setting up input stream
         InputStream file = ProjectManagementProject.class.getResourceAsStream("questions.txt");
