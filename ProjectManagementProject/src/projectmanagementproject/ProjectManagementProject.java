@@ -27,7 +27,7 @@ public class ProjectManagementProject {
                 }
             }
         }catch(Exception e){
-                System.out.println("Error: " + e);
+                messagePane("Exception: " + e);
         }
         return questions;
     }
@@ -39,9 +39,11 @@ public class ProjectManagementProject {
             if(uInput.equalsIgnoreCase("3")){
                 done = true;
             }
+            //code for study notes
             else if(uInput.equalsIgnoreCase("1")){
                 //put code here please thanks
             }
+            //code for practice test
             else if(uInput.equalsIgnoreCase("2")){
                 //put code here please thanks
             }
