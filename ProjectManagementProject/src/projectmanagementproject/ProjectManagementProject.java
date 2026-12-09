@@ -11,7 +11,7 @@ public class ProjectManagementProject {
     public static Question[] loadQuestions(){
         Question questions[] = new Question[0];
         try{
-            InputStream f = ProjectManagementProject.class.getResourceAsStream("src/projectmanagementproject/questions.txt");
+            InputStream f = ProjectManagementProject.class.getResourceAsStream("questions.txt");
             Scanner s = new Scanner(f);
             while(s.hasNextLine()){
                 int size = Integer.parseInt(s.nextLine());
@@ -55,7 +55,7 @@ public class ProjectManagementProject {
         return score;
     }
     /**
-     * Fills an integer array of size 10 with a randomized sequence of the numbers 1-10
+     * Fills an integer array of size 10 with a randomized sequence of the numbers 0-9
      * with no duplicates
      * This is used to randomized the order of questions asked for the quiz
      * @return - Returns the array of random numbers
@@ -64,25 +64,40 @@ public class ProjectManagementProject {
         int[] order = new int[10];
         int rNum;
         boolean arrayFull = false;
+        //Variable index is the index of the array where the current number is attempting to be placed
         int index = 0;
+        //While loop will run until the array of 10 numbers has been filled
+        //Which means that all 10 unique numbers 0-9 have been placed in a random order
         while(!arrayFull){
+            //First check if the index is zero
+            //If it is, we don't need to check for a duplicate number because this is the first number
             if(index == 0){
-                rNum = (int)(Math.random() * 10) + 1;
+                //Random number is generated and placed in the array
+                //Index is increased by 1 so the next loop attempts to place a number in the next empty space
+                rNum = (int)(Math.random() * 10);
                 order[0] = rNum;
                 index++;
             }else{
-                rNum = (int)(Math.random() * 10) + 1;
+                //If the index is greater than zero, we need to check through the rest of the array
+                //To ensure a duplicate number is not being placed in the array
+                rNum = (int)(Math.random() * 10);
+                System.out.println(rNum);
+                //A random number is generated, and then compared to every other number in the array
                 boolean numberExists = false;
                 for (int i = 0; i < index; i++) {
                     if(rNum == order[i]){
                         numberExists = true;
                     }
                 }
+                //If the number is unique, it is placed in the array at the current index
+                //And index is increased by 1 to move along rightwards as new values are added
                 if(!numberExists){
                     order[index] = rNum;
                     index ++;
                 }
             }
+            //When the index reaches 10, this means that the array has been filled 
+            //The loop terminates, and then order is returned
             if(index >= 10){
                 arrayFull = true;
             }
@@ -103,7 +118,22 @@ public class ProjectManagementProject {
             }
             //code for practice test
             else if(uInput.equalsIgnoreCase("2")){
-                //put code here please thanks
+                int userScore = quiz(questions);
+                String msg = "You scored " + userScore + " out of 10.\n";
+                if(userScore == 0){
+                    msg += "How did you manage that?? Did you look at the notes at all?? Read with your eyes please!";
+                }else if(userScore > 0 && userScore < 5){
+                    msg += "That's a failing score... Study the notes and try again?";
+                }else if(userScore == 5 || userScore == 6){
+                    msg += "Well you passed, but you should study more!";
+                }else if(userScore == 7){
+                    msg += "70%! That's not bad!";
+                }else if(userScore == 8 || userScore == 9){
+                    msg += "Great job! That's a very good score!";
+                }else{
+                    msg += "Hey, you got a perfect score! You're doing amazing!";
+                }
+                messagePane(msg);
             }
             else{
                 messagePane("That's not a valid option!");
